@@ -1,0 +1,133 @@
+/* Estilos Globales y Fondo */
+body {
+    background-color: #F5E8DC; /* Color de fondo claro */
+    margin: 0;
+    padding: 0;
+    font-family: 'Love', sans-serif; /* Puedes cambiar la fuente si la incluyes */
+    font-size: 20px;
+    color: #5C4033; /* Color de texto oscuro */
+    overflow: hidden; /* Oculta barras de desplazamiento innecesarias */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* Contenedor del Mensaje */
+#message-container {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 500px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: rgba(255, 255, 255, 0.8); /* Fondo semi-transparente para el texto */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    z-index: 10;
+}
+
+#counter {
+    font-size: 0.8em;
+    color: #8B0000; /* Color rojo oscuro para el contador */
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+#typing-text, #main-text {
+    min-height: 50px; /* Asegura un espacio para el texto */
+    white-space: pre-wrap; /* Permite saltos de línea y wrappeo */
+    margin-bottom: 10px;
+}
+
+/* Estilos del Árbol (Animación) */
+#tree {
+    position: relative;
+    width: 200px; /* Ancho del tronco */
+    height: 400px; /* Altura total */
+    top: -50px; /* Ajuste para centrar en la vista */
+}
+
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 150px;
+    background-color: #5C4033; /* Color de tronco */
+    border-radius: 10px;
+    /* Animación del tronco (se mueve un poco) */
+    animation: sway 5s ease-in-out infinite alternate;
+}
+
+.leaves {
+    position: absolute;
+    bottom: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    /* Oculta los corazones que están fuera de la forma del corazón grande */
+    overflow: hidden; 
+    /* Forma de corazón usando clip-path */
+    clip-path: polygon(50% 0%, 100% 35%, 100% 100%, 50% 70%, 0% 100%, 0% 35%);
+}
+
+/* Generación y animación de corazones */
+.leaves::before, .leaves::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #FF69B4; /* Corazón rosa por defecto */
+    transform: rotate(-45deg);
+    border-radius: 50% 50% 50% 0;
+    opacity: 0;
+    /* Animación de los corazones */
+    animation: heart-fall 10s linear infinite; 
+}
+
+/* Corazones adicionales para dar volumen */
+.leaves::before {
+    left: 50%;
+    top: 0;
+    background: #FF0000; /* Corazón rojo */
+    animation-delay: 2s;
+    animation-duration: 8s;
+}
+
+.leaves::after {
+    left: 20%;
+    top: 20%;
+    background: #FFFF00; /* Corazón amarillo */
+    animation-delay: 4s;
+    animation-duration: 12s;
+}
+
+/* Múltiples corazones con diferentes colores, tamaños y retrasos */
+@keyframes heart-fall {
+    0% {
+        transform: translate(0, 0) rotate(-45deg) scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc((var(--random-x) * 100%) - 50%), calc(var(--random-y) * 100%)) rotate(-45deg) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Animación de balanceo del tronco */
+@keyframes sway {
+    0% { transform: translateX(-50%) rotate(0deg); }
+    100% { transform: translateX(-50%) rotate(2deg); }
+}
+
+/* Generar más corazones con clases separadas */
+/* Para simplificar, en un entorno real se usaría JavaScript para generar muchos elementos, 
+   pero se pueden agregar más pseudo-elementos o divs si se necesita más complejidad */
+/* Este código es una representación del efecto del video, que usa muchos elementos */

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Amor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="tree">
+        <div class="stem"></div>
+        <div class="leaves"></div>
+    </div>
+
+    <div id="message-container">
+        <p id="counter">Cargando...</p>
+        
+        <p id="main-text">Holaaaa guapa, sabias que te extraño mucho, ira esta frase es pa tinieblas jaja</p>
+
+        <p id="typing-text"></p>
+        
+        <p id="final-text"></p>
+    </div>
+
+    <script>
+        // * 1. CONFIGURACIÓN DEL CONTADOR *
+        // Establece la fecha y hora en que te dijo que sí.
+        // Formato: Mes, Día, Año Hora:Minuto:Segundo
+        // Ejemplo: 1 de enero de 2025 a las 10:00:00 AM sería: new Date("Jan 01, 2025 10:00:00").getTime();
+        const startDate = new Date("Dec 16, 2025 00:00:00").getTime(); 
+
+        // Frase que acompaña al contador
+        const counterPhrase = "Desde el día en que me dijiste que sí, soy la persona más feliz hace";
+
+        function updateCounter() {
+            const now = new Date().getTime();
+            const distance = now - startDate;
+
+            if (distance < 0) {
+                // Si la fecha inicial es futura
+                document.getElementById("counter").innerHTML = "Esperando el gran día...";
+                return;
+            }
+
+            // Cálculos del tiempo
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Mostrar el resultado
+            document.getElementById("counter").innerHTML = 
+                `${counterPhrase}<br>
+                 ${days} días, ${hours} horas, ${minutes} minutos y ${seconds} segundos`;
+        }
+
+        // Actualiza el contador cada segundo
+        setInterval(updateCounter, 1000);
+
+
+        // * 2. EFECTO DE ESCRITURA (TYPING) *
+        const textToType = '"eres un piojo o porque estas todo el tiempo en mi cabeza?" Ntc es esta ira "el tiempo que llevamos es poco pero lo que yo siento por ti es mas que mucho no puedo expresarme como tal vez tu quisieras pero quiero que sepas que en verdad estoy enamorado de ti y cada dia aunque no te vea te recuerdo y quisiera ir super rápido hasta donde estés pq tu eres mi felicidad si pudieras verte desde mis ojos te enamorarías tu también pq verías lo mas bello y hermoso que existe, te mando un besito y un abacho grandote corazón 🥺♥️"';
+        const typingElement = document.getElementById("typing-text");
+        let i = 0;
+
+        function typeWriter() {
+            if (i < textToType.length) {
+                typingElement.innerHTML += textToType.charAt(i);
+                i++;
+                // Velocidad de escritura (50ms por letra)
+                setTimeout(typeWriter, 50); 
+            } else {
+                 // Texto final que aparece al terminar de escribir
+                document.getElementById("final-text").innerHTML = "¡Te Amo! Este código es un ejemplo de demostración de mis sentimientos reales.";
+            }
+        }
+
+        // Retraso antes de que comience el efecto de escritura (por ejemplo, 1 segundo)
+        setTimeout(typeWriter, 1000); 
+
+    </script>
+</body>
+</html>
